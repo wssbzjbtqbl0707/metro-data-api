@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: metro-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: metro123456
+      MYSQL_DATABASE: metro
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      - metro_mysql_data:/var/lib/mysql
+      - ./sql/schema_mysql.sql:/docker-entrypoint-initdb.d/schema_mysql.sql:ro
+
+volumes:
+  metro_mysql_data:
